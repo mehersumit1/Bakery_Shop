@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Delights Bakery - Fresh Baked Goods Daily</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Sweet Delights</h1>
+                <p class="tagline">Artisan Bakery</p>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="cart-icon-container">
+                <a href="cart.html" class="cart-icon-link">
+                    🛒 <span id="cart-count-nav" class="cart-count">0</span>
+                </a>
+            </div>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=80');">
+        <div class="hero-content">
+            <h1 class="hero-title">Freshly Baked with Love</h1>
+            <p class="hero-subtitle">Experience the finest artisan breads, pastries, and cakes made from scratch daily</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn btn-primary">View Our Menu</a>
+                <a href="contact.html" class="btn btn-secondary">Order Now</a>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🍞</div>
+                    <h3>Fresh Daily</h3>
+                    <p>All our products are baked fresh every morning using the finest ingredients</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌾</div>
+                    <h3>100% Natural</h3>
+                    <p>No preservatives, no artificial flavors - just pure, wholesome goodness</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3>Expert Bakers</h3>
+                    <p>Our master bakers have over 20 years of experience in artisan baking</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎂</div>
+                    <h3>Custom Orders</h3>
+                    <p>We create custom cakes and pastries for your special occasions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Items Section -->
+    <section class="popular-items">
+        <div class="container">
+            <h2 class="section-title">Our Best Sellers</h2>
+            <p class="section-subtitle">Handcrafted favorites that keep our customers coming back</p>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600&q=80" alt="Sourdough Bread" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span class="product-badge">Popular</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Sourdough Bread</h3>
+                        <p>Traditional sourdough with a crispy crust and soft interior</p>
+                        <div class="product-footer">
+                            <span class="price">$6.99</span>
+                            <a href="products.html" class="btn-small">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Chocolate Croissant" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Chocolate Croissant</h3>
+                        <p>Buttery, flaky pastry filled with rich dark chocolate</p>
+                        <div class="product-footer">
+                            <span class="price">$4.50</span>
+                            <a href="products.html" class="btn-small">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Vanilla Bean Cake" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span class="product-badge">Special</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Vanilla Bean Cake</h3>
+                        <p>Moist vanilla cake with Swiss buttercream frosting</p>
+                        <div class="product-footer">
+                            <span class="price">$45.00</span>
+                            <a href="products.html" class="btn-small">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The best bakery in town! Their sourdough bread is absolutely incredible. I come here every weekend."</p>
+                    <p class="testimonial-author">- Sarah Johnson</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"They made the most beautiful wedding cake for us. It was not only stunning but tasted amazing!"</p>
+                    <p class="testimonial-author">- Michael & Emma</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Fresh, delicious, and the staff is always so friendly. Their croissants are to die for!"</p>
+                    <p class="testimonial-author">- David Lee</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Visit Us Today</h2>
+            <p>Come experience the aroma of fresh-baked goods and taste the difference quality makes</p>
+            <a href="contact.html" class="btn btn-primary">Get Directions</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Sweet Delights Bakery</h3>
+                    <p>Bringing joy through freshly baked goodness since 2005</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <p>Monday - Saturday: 7am - 7pm</p>
+                    <p>Sunday: 8am - 5pm</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>📞 <a href="tel:9867901506" style="color: inherit; text-decoration: none;">9867901506</a></p>
+                    <p>📧 <a href="mailto:mehersumit06@gmail.com" style="color: inherit; text-decoration: none;">mehersumit06@gmail.com</a></p>
+                    <p>📍 Baker Street, Baramati, Pune</p>

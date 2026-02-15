@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Sweet Delights Bakery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Sweet Delights</h1>
+                <p class="tagline">Artisan Bakery</p>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="cart-icon-container">
+                <a href="cart.html" class="cart-icon-link">
+                    🛒 <span id="cart-count-nav" class="cart-count">0</span>
+                </a>
+            </div>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Our Gallery</h1>
+        <p>A visual feast of our artisan creations</p>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-filters">
+                <button class="gallery-filter-btn active" data-filter="all">All</button>
+                <button class="gallery-filter-btn" data-filter="breads">Breads</button>
+                <button class="gallery-filter-btn" data-filter="pastries">Pastries</button>
+                <button class="gallery-filter-btn" data-filter="cakes">Cakes</button>
+                <button class="gallery-filter-btn" data-filter="cookies">Cookies</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <!-- Bread Images -->
+                <div class="gallery-item" data-category="breads">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=600&q=80" alt="Artisan Sourdough" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Artisan Sourdough</h3>
+                            <p>Traditional sourdough with perfect crust</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="breads">
+                    <div class="gallery-image">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUUExMWFhUXFhoXGBgYGBgZHRcbGhkYHRoYFxcaHSggGCAmHRgYITEhJSorLi4uGB8zODMtNygtLisBCgoKDg0OGxAQGzAlICUvLS8tLy8vLS8tLS8vLS0tKy0tLSstLS0tLS0tLTUtLS0tLS0tLS0tLy0tLS0tLS0tLf/AABEIAMIBAwMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAGAAMEBQcCAQj/xABDEAABAgMECAQEAwYFBAMBAAABAhEAAyEEEjFBBQYiUWFxgZETobHBMkLR8AdS4RQjcoKS8TNiorLCJENT0haDoxX/xAAaAQACAwEBAAAAAAAAAAAAAAADBAECBQAG/8QANREAAgIBAwIDBQcDBQEAAAAAAAECAxESITEEQRMiUQVhcZGxFDKBocHR8EJS8RYjMzThJP/aAAwDAQACEQMRAD8Axsx5HsKNXAueR7ChR2DhGPUmOY9EVZxNlKpElawClT43D/Q6fpEGQqHptUg7j6/284S6qOUmMdPLdo6mWqpL5bjj4ZHWph1NvUPmORpwuH2PeGkWVwQaEEd790+oMO2QFvMccVDzlN1hF4HEpenJ7KtE04FRZsN7snPeSBz4w5LnT7pUCu6Eu4ZmcoQQP4nAh6YSksPlCm7icnzEIzVAKSMGWByvCcnzeIzEnTI5mT56iCm+AfhqPzBAzDbQIanxHKItotSnBqAapcPR2of5TWJypykF8kzCrpelzP8Aj5xCmSW2T/2/ESOmH+6O8pOJHgtZJJBo+F3Kje1coZl2mmOQ+UDPyiTJkXVLB3LH9KXHtDUyUBeegHh13bLmK5RKTOETzWpwOAH5suMd+KcBewYMwrey4w/YbJtB/wA8kf1gqMSJNnZQJ/8ALKPQ3z9IhtF1FkFVpx+J9rMflTh94vHq55uk7TME40cXHp1DxMk2QGYpRwvgjrNSluwMd/sw8IDIGeeyJd30iuUdhld+1G4RdNFEvePzJIbls9HhIVevbL1JLqUMB8VDxwwibNseyRxlv0kFavMx1Jkt4x3WdB6r8L6mLakV0vBAlTCSwSHLgVNSo4Y4F48lqOFxGDkFyGD8csos7JZgJkobrQodEXIjyJbAk4mzk9VTGHkRHakdpZDnLOLJrUFqkXiKneLtI8XLKUKJZycAGZrpfre8oftcvZHCUjoVKJ9z3j23JvLUkZrI7lKQPKJT7HNYeTTLAi7KljchI7JETbOKwwzBomaPQ6vKLQWWKSYM/inb7kiXJBqraPoPIK7xUan2W5KKziadv1iBr5bPHtxSKhBujpT2frBJZZXhyko3Dzzg74BjVqVTnEezsaHpHVsU5aGZCSVsMqREOSJcEtoUVM3RpJJMxXUfrCgu5QD48j2FGoBOY9hR4I4k9hGFCMVZx3LVWJKjskbw0Q0mDbUGRKX4niISs0SAoPRQOXnxwhHrbVVU5NZD9NDXYkD37Umm0HcHv4b+aVR2i0JBFQzt5n/2jXLToST4FwSJYQQzBCQDvNIx/SlgMmaqWSaGnEGo9xzEY9HURtbgtmjSnFwxIsp1rQSm7iyRh/lp12lJ6Q4LbLcG6WDE0/KVGm/YUAYppaBmpQatN17a/wBJfvEkWdCWSpRcsXdgykKApwmAV3GGVEG5E6fPllKhkUip3i8DX+CvSI2l1hRVdZyC/BWyPQCGTdu0Kh8b1/ypUkd744tEaa5wJ2QRlUhyOjekQlhkt5TJYcqWciZhFRgq6Byq8MTZS1JUwxu5jAII374kaD0HarWppEu+AQFHZADsdoqIB84Z0po+dZphlT5QStNSkgFwzuCCxocR7RVYzhNZJciXYQoFLj/uSieSEMfOkN6PQtLXg376UqpGAvOcYrk3t2T50YB8+IEdoSTgkABznihLqOPHzidBOt7FypKhgNkrTVxgJs1W/cEw0pEy4QBUeJmmrmW2bfC8V8pSgGIfGhGBQLz9ApR/mJh6UFEplhKXZ6pBG0EqFOQHWsVaOy3knW4naCa1VmB8stAx4BUdS0qvTAw2vASKjBJRezp8EQRONXQlT7IBSDtKJUk4VoPN45VaVIYkDaZbgJBugrSCS2L5xCWxLe7JkkLBllTC6ZqjtJNVJpga/DHM6zNfDn4JSKAUuhDs6hmg7usGerep6VSQqaB4ikkXQEpCQp6YbjXJ4oNa9Drsq2DKlqQSCpCSQpIUSF0ZT0IPPqvDqq52OEX+3JZwkop/zgq5yBcVU7SJafhFPDCD+bPCGtDSb9qlJxebfPQ3/aIEy1kjBNKglIOLVrnhXgIt9RQ9qBIwQs+g/wCUNqLS3AzlyaGsxME/wpMyZ+RBI55eZEQpYdUV34hW7wrGEDGYryH6kHpBa0KsBNX5fjWkrOF4noPsQaTVxRan2W7LUs4mg94tbQukXkVREmKxMWOg7KSXGJLDmYrrrkDr9IK9DHwUqm5ISw4qNB7npBIRKyZA05oa7PWmUp0AgPvUAL7cL15uEKEbUo1fGPIJrXoSqZGUkR4YdWHD94bjVaFUzmFHpjyKMsKFCj2IwQcwbfh7S8f8zeQMC+h9HKnzkyk548AMfvjGl6K1VNkdSJhUCzpUA4I3EBjyLRhe2eorjU6m/M8P8zR6CqTnrXAd2EeJLaM4/ETRBH70CqSxPBw3Y+pjQtAzrq2+VQcQtbdGpmSlpIcKSX6x56tutqz05+A+3l6fUxCxSQr4Q5owAcuBWg3pJHMR7PlIBSlRa6Qku73CpTnmHB6GNI/DfV4Spd5SHWpSrxb5QohI5MH5mOfxR1fJkqnJRtIqGAcjPmIfj1qdulLbOMg3XiO73M3V4bguHz4kfD3USIjm662wcFNcgG9I9QAVfMxUlIwwV8Jdv4e8RvDNx83utTNLpPkYeUQbkb1qGjw7PJQ1Ey0jyqTxeB78XtDTJiEWhEsr8MKSthUJUKEjMAjpe5wWatygUIYj4RBLOlpCCMaMf1jF6aTjJzfr9Qlr4SPmFBJelLsz0S3djHUkG6aHaE3H/OUAd4k64aLVZbVMlgfuzto4JUSphyIUP5RFSZyvyj/UGpe38HrGyllJoHq3Lad/iFTUe0nDIoKU9wmkSAQJilYMO4RZm9VjtFJ4y2FG+WilcaeeOMeftaxR1YHN8Wiull9aJn7ULwV/nU3/ANctKRE/V2zJmT9sOiVLQ43kEFI/qr0MUCrUtiHOQy3Uygl1VSq6p8VLAywSH3b1eUDvzCtyIg9U0jUNDro+H2fOBv8AENL2dRAJINGqS7hvOCaxIZAwwgX1+Uf2aY2V0n+pLxidM82x+I1ZwzMZksh6GrDD5Rdry48IJNQZTzZywMEhI/mU/wDwgYSorUEpSSo0AZNTjlyxxjU9WdCpkSgLyXNVVS5Jx6ZCNnrOo8CG33nx+4rVWrH7idMSJSXNTu+8IBfxFt3i2mXLT8KEp8w/qSINNJSknFYbhX0jO7Ejx7dMUagTFY7kk/fWKey7rJqWt5KdZXCONKwE9mk+HKQjcK884ZnFzEm0riEvDiaRqCRI0ZKclX3wi71gX4aESBiAFr/jUHbolhzePNAWcAgqGykXiN7YJ6lh1MVemVLXNUompUVHiXeDryxyRFapkGYASdqFDiFJYUHV/pCgA5lg1rDYPCm3gNiZ5KzHvFKpLRomlLEJstSDngdxGBgBnSyHBDKSWI5Qx7G6z7RT4cvvR/NCfWU+HPUuGR48aOjCCY1WhXJxHQEetCip2Qr1AS0xa82CQdwNT6DtGpS2MpozDUOVSao4XkgeZPt5xpWjV7LCPD+19+skn6foj0XQrHTxwLR026u4rDBJdmOLevaCJa70sg/EkfZgWtCkLJCVJJfeKFwx6GLXRVtv7Kv8QbChvfAj7zgND11NSIujpnlHNi0gUgVLBhSLOdLM8bRYbmem/GkRV6LVKReoUuxozbjXEfrE2TPYHvCkVh4YVvVwYzrbo9FltPhJBCGC0YUqKcgQ3JooDMS2dGNRuCjv4t2jaNLaBlW69LmJ2mNxbB0K3h8RwwLCBbVTVaRZ1lFqSiZNEwlyHCQCyQH3sVPk4GUa0OugqtUuRfwm54QRakaQBs0tYLsm6eaaHsYKrPOdN37MNmzSVS1XAKN24RVyrSZSwk/DlGVKT1p9g2jKZS/ibq8udKRMlJeYhV1t6V08ix5PDOpmpciWD+0hE6YtncOhACWuh8Ti5YULcyjTNqvXUitLxby9DEDR04uKNtQxZ1M3DTHhcla613M9/EbVn9knBUr/AAppWoCmwq6BdHDd2gUVJVeKgijluTG53jaPxc0QubY0rQHVLPiMzukAhQHQv0jM7ZqtaEWbxyJamDqTdDpGZBzaj8jjGlRcvDSm9+AG7eUDapR3HEHozA8oP9WbE3hg4ip61I6Rn0kXiAwrdGBzLPQ4xr+i7FdUktk/k0C9pT01qJfp95NhAAyWHSBHX8NYpqjibgHIrTX17GCybPQlNa0wHuYB9a5i7QuXLJAQVXlAYBKfl6uPOMzpUlOLb2W/6h5ptNIptTNDXQZ6xtK+Dgnf19OcExmNzhJIQkdMMoiTrT3iLLJXWObDQgoRwhnSFsNeAfoMYotT7OQhUw4qPrUw9p7SQCPDGK3cjFt3AfQxY2GT4cpKeFeZqY3PZ1eiDb7mX1s8yS9Di0Lq0Kyy7y+AhgrqTF1oOyOUglnNTuGZ6B+0aUVuIt7E+ZMEqUl8VG8f4Rh7ntFPpOu0Mcxw3xM0/aPEUSGAwCdyEsE+TRX+M5CTiM94i1j4iWo52OJSAw+/aFFl4KM36QopoYx40RWyRdPCBDWmwMROSOC/ZXt2jQbTJvJihtUkEFKg4IYiPL+zuslRarF2596Hb6lbBxZm8xDGPHghsOrylTFoKVKEtiGxUFOxpXI9RFtZ9SUrJqoZhjUcCFR7O72v0sHz6Pb3mVX0F01kBiY5eC/SmpCkgmUu83yqavJQp5QJz5CkKKVpKVDEGC9N1tHUrNUs+7v8gdvT2VffQRak2hlzJf5khQ5pP6wfaPExbAOEfMGx4fe+Ml0ZavCmoX+U15Gh8iY2PQU3ZChV6vzjzPt+vRcrF/V/j6Gt7NszW4+gzMltMAuFIalKRK1evS7SUqIKQAUEhyAXdN7MBqcDEjSyiSDSlO8Q0zg6S9U57xGanmDURyfKyaDaZYVIWEjInmcYF02iCXQ1oBQL2Bgc0xI8GYpvhxGOH3SOnXmKkheEsScSfocMq8aN9IFJtoQqfPvMCVuknddYh8ovJ81aZQw2s9wamVYGdKSrqnH5R7wKaw9LD177hTYJ7IIC0m8wcFwAMucV2lrVmMU+0QtXZxVZ0k4hShzq+fOOdMLKAVZEGsEshhpfAiL3aJ+j7T4hWXzApwAPvCM1mIyUIrNSLT4smYogA3yC38KYmWtLpUAK7PrFNGNcX6nRe6D6dMC7P/JA4uQkyC4e8hm5jCJuiJiv2ZSlHJhyyiLomRelpK1C6RgKk890WbcoJgYpQlJGJ2XRplWsSlNsrFHqydpJ5EAd41WWq8lIOUU+sNgSvSHiAMrwkp4fEceLDGLazg3cYv1l/iJfAtVDSRbdM3RQWGYJqlLHwglIPLE8jDutFrIQUpO0rZHXFujnpDFgs3hS0hwGpThyiiilV72FjvIkWjOK6dLJNDzfdyj212psIgTZhloVNOQo/HDr7PB+nplJrB1tmiORsXZs5CAkOlV4nMAD4T5fZi6taqRS6n2ZQSqZdvXs3AO849ItLSoksUkefpHoIRUFpMOctTyN2WTeIG8vBNKTclqOatkchVXsO8VWiZQJ4lgA3QQZ6XsATJTdHw578Ao94YggE2AFrLLJOYpEZSryotrdZwRuasQbPZtoVz94pbDzDFNi057ku8rIlvpCjuWkAYmFF03gC3uXcpWUQtKWb5h1iJq3pcWmUDQTEUWOO8cD9RlF0GUGjwUoypsw+VybieSh0dSaFYFiBXHnv/WLOfaCFOCbz1LHDi+MVVvklCvSH7PbbyWzFThXjvjRqxLc7U1sX0qaFuDixPNoqNYtWkWhGACxgoYj9OESbIsghQwi+lpcRSalVNWVPDQRNTWmW5glu0dMlTPDUk3nYN825o1fVZZ8JCSClSQARlSLS36OF9M5KEKmIdgtLguG6HiIoLDrGhdrMtaBKWaMKAkcOT9oe6zq/t3TrbzR3f7i9FH2ex44YWWqxlQvAdYo17BSTg7H094IJdpBSwMD2mHB4O/asZlE/OveOSWVgMNGWtgk4AbChuOX3xEPawSfEQSMUi8OQZ/J+0Cth0sEzXNUTBdNcw1eDgjsd0F0u0JKQzkNXeafdI0qknlPuIWJxaYOWK03keGcQ93iN3OKjShcsXcAvSjOPrDtqHgzikhw7p5HD74RJ0paQuVQDZzzrQv3eEJxaeH2HIP+pdyv1UtYuzZCiKG8je9Xbo3nEnSiCuXdOJLDCm/yED+iAkWuUpbhIXWtOAPpBhb7J4hVc2Wdg4r3hmW6WOSs/LLPYGPw4msi0SqgoXhwLjrh5wTTALpxeBfUqQpNstSVBipAUOimP+4QWSk1Zopcv9yXvw/yKxeMF1JSE2JTUF0w7JkC6CBS76CHTKBsbNQiHjsy8Kt9mIr+4gMn5n8QCtLG1rIrdYf0h/VRHSJswsgtTjFVo9T3pmalqHQqJ9om2qeAkUxhW776Q1FbAlb5F+0C98KUuOJJL9aCHrSthQjD7eObVM/eKNTgntX3istF5Zuj9BDsYuTWeEXj5Y5Gbbbep3e0R9JzpkyRdUEBlhwFOSDQMOD+cMGQVTBLTUli7ZPRuogrl6qTUJSpaCzgmhoH5Rq9PivGFyZ3UzU857EjRdm8OSlPCvMxx4d48y0TrSWEe2CTV90aKRmN7F9q1YhevEbKB55QSW1SDLIoWBoRiCCD5HyjjQ9iCJYxCjU9fpFmnOmUEBZMptlnDHL9RFbZkMpwT14Re6RQyiNxI7EiKmSllER013L1PlEwWMmoDjLDDKFHaEhsSORhQPUF8MzfRFvXZ5wmJrkpP5k5j6cRGo2S0pWlMxBdKg/3u3QASNXZpUL6FJHAXvSC7RARJTcAmMTmhQAObnjGH7R6N2Q8SK3X5o0fGgpYRY6Ss99FMRAlaFKSXTQjD6QaIOUUGn7GxvDAxj9JZiWlhpHeitJBaHc8txz84KtGzQRSMulKXLnJKASFqCVJ4mgV7HhBdoq2FKm49uEas69s9n/MFYyz8UHCpbp4vHFlQgXiyavVhXrnDE20vKJBq394iStJoK/DckkOHAY8ubwhKnzYGIyysk6XOSykuC21iKNjjFXbLAiaD4agFthkfpFxKKai6kOMg0QptiSo0DKejUOMU8LTugikmBKQtClyFgpmAujmHKWPHaTyMF+rekXSHwOf1hzS2hDNli+CFpDomNVPBQGIiisUxUmddWNlYvFvlVQKYtgceuFI0KpqST9Ba1Z2LLWdAuoWwdKihXBzs+bD+aI0iSiYkpJIDVpj+kW2mLEJ8haEqotOyRkoVSebgHpAtoq1qASVJLtzY4EFojqYbqSK0SytJCtSfDWQakU57jBRqrPUo7VUoD7iTkD0ftFNp6yBafETiPiGTR3qxpFKVXFKu3mAUcAa0VuBdn3tAks4aGW9UGhvQc0//wBBJVitCw3NlN0YwTrN1Rpn98oG9NSRItciYAA0wORgyqE8mJgltJIWT8rV5xVrzL4A2090EejZl+yqGYB8ojW+1tZlLqGQe7Q1qnNpMSSM2rFdrvPKNHzVPhKIHZoipZio/gBmsTfzBzQy/wB0kY/2Ee22YzmHdBSAUpGV31is1nUpKFBOZA7mAY1XYGv6SlE0kEs7l/vdHaZwRKUpRBAJfLAYGJ2irIlTA+Zge1ulhKhJln410HkH6kGNCnFlmgrdLTAl6vpUf+oKQFLU0sNQHLsG6mNDm6ItnhhX7WSpnKCVNy3eUB67qWSg7MhAQP41FiRyA7iGjZwwVtBR+a8QX3u8NuUdW/4C0K7GvLj35LqaHMXugrFeUkEUG0fvnFRYk3yk7wCYMtCyrqXzPoMI2EYstti3QsQ6lWAiOjKsOoTRy3vFihn2nZbT5g/zq9XiuRLZT7xF1rHLa0L4kEdQPeKu0Cj7qxaXBMHiQ1d4woirW5eFABrUWcvStmNULReqQXoSccDE6yaUSrNLZXVOcTjQNlvzjGp5F/IcsIescqWHUpJWkZCnJyz+kWTKYNIsFuSVqkFX7xDliCHS9CCRWhGETZ8oLSQYy5GkDLIXJAQQQQxJ7uXP6xpWiNIy5qULVTJaU1ILOQPrxjy/tHoXXapw4b+T/Y0KLdUcPlFFZkIlTFXgVEFgAwbjzjy2WtBULoIJpB6rW5ElN1MhKEGlDXmQwf7xge1h0Wi0JMyUkBSg4u/CvpkePeNimuE6tCef39SVZGMstYfrkc0DpJxcXEbTUghmehdKhing+70gV0fpRaSlJBvhwXpUb9394LrLaxPRWtIQlW4vflDGcPKCHQ+nLPPQkTFCVNDAv8Kzg4UKAncWi1sCbs0pWAaBjwjKdIyFyVXkfDmMv05xoWpFtlmRLUoG9daisGJoO1IW6qKcc+8sljgNUSAUkn4XxNe0Del9GpWqgwdvOnaLibbwTRmGUcFjWAqSck49ikYySeoGbNZ1JDH7bImKG3SDKnKUKJJvDkrGnBTv/EmDSakguBhjxHGImnrKlcq+ipQ5u4khtpHGmHECNBtWwa7gVmEynKkzZZHzMyhQdaZQFFF1SkHIt9PKCXR0skgOQnJQL07vFZrNZgmbeCWCqdRh1xheO+w1F6JFbpGbNMu6dpKajgM/WC/Rtq8WRKUTUoAJ4ih8wYEJtuuoOYZiILNRLJMtFnUEhrpKgSWDHIU3hXYxKhKSWFvkm1pcl3qsppzOGKeH94rvxKngWCcknMp/1RO0dJ8O1JSqhZjhwIrnSI2vWiZk+YJaEujxZZXhRBYkscQ74RSmMvFxjugVuNn7ir1YWfBReDKuJp0ziDrKl0txHrT2iw0ZZ1y74mJKVPV+zjtFJrFMFBhV+ggEYvx2w62SK+VbvDWk7nL7qGB2x23xbUZxwQCsDkGQP6iDD2sJUgMcwwwzG4QtUrKDM2vhG0rkMPMxs9PWowc+/ArfNSml2Lu2WZUsy5ZLrWy1jip0gc8e8E9n1fHhbVoQFY3bqiORUIF5tv8AGtBmJ+HBO9khgfeL6z6VSJbEKPaJjWpPc52WJLRy9y20JYyLqSxNA4qGGYO5qwYyaUGVIDdVp7pKwS1QO9faCux2jvGtBeVGLY3qeSaVgAXqbvfKJcovhuirTPBxGHKJ0iZWjAeYi5QGtdLORMSrenzB/WB6YINNb0XpQP5VdnofMCAiYqnfyiyXcgglB3GFEloUV0BPEZmRlXjQfrmYcsdrUl0hg/P2IiZJ0clRJBITyLV3mHUaKVNWUpTtk/ZPDjERSmshXsRPAKyCVV4ClPSDDQ9qkSZd0rBUzqIBx5thk8cyNV1Jmy0BlqUCwoKhnKuT4x3rBoWUgBMqcFrHxKCAJd7NN4G8R/mbpnCXUwhZtJ4Q3TBpak1uMaW0gk1x84a0Rp0yTWqCajdxEDEyetCrqsHqPpDxVewgKr8LGklvVlSLjW6xOr9olVeqwMw1FDi0R9A6ZAXQ0p9ncY60Vb7o8NZ2Tgfyn6RS6WsapEy8n4SenIwacFbHK5IrscHpfBpYKZqXEc6NAlFgGGQ5/ZgL0TrAUtWLtGkwSDGVfS2sNDkJehoVitVKd4tpM18afecBlitaSEsas/aLqxWzhGZocHgNnUgpsCXmHczEb4q7XJZagKAEdjlFnoc0KzQNEWZMvlZxc/fvGhFY045wJt7v0KnSOryBKvSCVL+JslDMAZZ9mhpGpsy0IAnqCTQgYlO4qbHlFzZ7f4KmIDKGyeLYPkfWLqwWi8AfzB+4jUoqptlrxv3X6gbLLIR09uzPnvWjR8yzTpklTuktuCgahQ4EEGNF/B6Z/wBP4ShhMVniGCgD1K4tPxI1YTaJRngNNlJIJGaMajNqnqYF/wANVmTeBIJCvEDZpSWPVjF1S67NuC87lZX7wq1mmtapcwBsE9R+hHaH7faB4ob5kAdQ/wBRD2mNGImqAW90qCwUlsqEHkYt9G6Mly9oOpbMFKYkDhSkB+xzfUuxcPkq74+Ek+UUek9FqNnUtQYgOAcaYk7qPSMt1iG2BwPm0b5bJYUhSTgQYAdH6IQEpWtCTMQtQCiKhlEU7RPUdHqtUl6fT/J1HU6YvPqY1rGm8UE0DOew9XhzRky7ZlqFFTVXBwSBXycdotfxVSBaEN8yXPEhh7CKWaQDLlj5EV5mp++ME0aK8LsRF67PiWmjEFKQRio3U98e7DvGs6Ks9jTJCCJVRV0g91EV7xlUs7UtH5WHYOT/AFGDXR6nlQnda6UsBpedtk+VYpcolEsC6TeABcVb4TuiZK9+MVWhxRf8Z9BFugRrUS1VxkZV202SZSXLuct0TUFQLgpLcGiLYxUuMs8Puoiwl49G/u0GBCtkpUySpJSBeSavmACKHi0ZwRVQ3VjTjOoLw4dozrTcq5aCA7E+Rr7xaJzIBXxhR0pNY9jjtiPZtGFgxFflKj7msT7LY1pom4H3LCe6iw84fFmU7+KacD9Y7XZVqL+J6j2jNlZPT5IvP4fuPYRFVaVJvpNVfAS4UwLEgEZFhnlEZMtwpSkgDBIU2O+u4ROOiFEEXkFySXzfpDC9BTboSFJID4nefOB2Zbzh/IZ6eUE1GTwiktGjAsMUuO/pDermo821TJglG5KRitYJF44JSKE+w5h3tYLDOkS3uOnAqSoUfeMevGL7Vv8AECzWSxpkokzPFCSVKUUJCpiqlVS5DsOQEdTsnr+Qfq5RsaVSXx/QDNPaAmWaYZalIWR+QktwIIoeEQzPvpMmYC4oHx5HiILNXdZZUmaZtplWhZZ0kBK6qxWXVu9TFdp7TMq1TCu6Kks91JG4Dao0WqsUfMBup30x+YAzUmWog/fGLOwW0g17ROtmjpc7BZQd60qITxUUp2RvxiFNsBJCQpBUnZcEspqXkggKY8QIJNRsWwOCmgy0BbnIBNCexOBgqli4XN5gagHzAgB0JLTLG2sk7mYD6wX2HTKSLqlUwCsRyVu5xlXdO47vgZjZnjkKUaXCwEpYJ3vjEmVPArllxMBs50G8j4Tu38SIs7DayWveRhaClF7hJJSWwTTZImIY1b1h/V6b+7KXe4tSQ+NKgHoYrpdsDCv20SdFzEBaiKKWxPSmG9vukavRSXiJ+onanoaCVKnB3ZxmVl0Z+y6Q8Mf4aySj+Fb7P8ppyA3xoarQEy3JZsepgd1rAvS5gxQoKB3h6jr9I15x2yKRe+CTJn35TAv4ajLfoCOwIHSLjRNodIfEUMC+hAEG1Ss0rSvoXHo0W2iJzXhxBidGmWCreUEC1iAvT0/w1KG+o++bwVrmtAJr8fgU+ZB61HoYixYiRXuzJ9d7XftQOIQkdavjEPQ0q+tSlGiQVKO/cOpYQzpuY81R3l+1B6QrEbqSczlwy83hOSzsOQenLXIR2OzEJ8VWKyUo5BypXcNFhJts8Jopmyp6NEWUFLVJkS9q6Lob5iaqPJ3gqtWqFsQ58BRDPs3VeSS8D0Rlu0mMQhGX3pY/HB1qrPUuUpSgAq+QeyYvUHOKPVpBShaVBlCYoEEMQWTQjERb1h6tJRSRlXrFjRZWQl8c/v2ixkSyA/3weKqQfvlFnKriMR9/WLAiRMSyakUHd8CYB9dZX7xJG7diXI+kG7hukC+u0sXEl6hxTBmT7g94lHMGJi6woZKoUXKlYjX9H/imDksH1iVK1+knFE//APM+8ZsmWnersD7/AHSH5EiV80yYG3S0qc8Xmj7AhP8A0/0f9jXwkN/bbPVfI1CVrrZiH/eDmhMSZGuFlUCfFZvzS2PQPXkIyfwUBrsxZbegByeUw/YiRZFy0oWFBSlEMlTfCXqQHxanSI/07RjMZTXwkjvt0u+PkzUf/lFjV/3k9UrEBOsMqzBV6zzUqSrFCSXSeRNR3MVk1UpV67LUHSAnO6c1Gu0/tHUtMhybs1OyAm6AohVXU5mB33RSPseNbyrJv3Nxa+oSPVy/tXyYwhRS90kPmHB9A8SkW8mky6oM1WcD+ZPvDZ8IqIKCNxu3VdUpJBjyZZziBeH+rqGBPaFbK9LxJbjsLMrKLaRapJFFsRkykkHe4cecK1JmgAqF9JFCUompI5iucUhIB2fJn/3kiJlntJTVJFMlD3vP2gUk1/6FjJM7lzk3qkcgSn/Sv6xOlJpeAW2+6ojm6X9Ihq0oPmz43m/rBaHZekACA6B/Ek+qFD0iXKWP4yNEWwp0DMUokJIURUowWQ2IlkArHKsTZxSFHALT8SSmqeBSf0gbTbFkMUoUNwnEeSxE6yaPmrN7wlIp8qULLg4m6QFDDfAXCGMt4/noX0vIQWedMxT+84AMRxbOLSRaWrmPIwNiVNBAJSBnelz0eaStud0x3a9Iol3Qkqw2ipmvU+EkJLcVAR3h4eYP6/qD0yezX0NDmtMRXBSQQ2Rge0xaCZfh/EEhgoB+7fDlU+8N6M1jlGUlKlsobwQ4yi4XbETEEApJKWLM/WPQ12xnDHJmzqnXLdYOhKR4iVpDGZIIpn8Kv+NNznfDOjbRtHiIr0WshMkv8Gwf9vtEGyaR21cCREat9yjQYTbVRzgBAbrpbBMs6lA5XhQj4TuNcHhaT1hSlBTW8cGzGeGEDGlNLBYCGoEsezGJtktJ1cXkz+2uVpB3RLsEu8oqOCWLcflH3uiFanCq8R5j6RKsqyhLZqN49AWEKS4GI8hhoW0BFxYopamBGIQMxucjyg+Vpaci6Zc6Y10YqJqCRUFxGXLmqStCEDaQEJ64n1jU16IPhIIUCohyMOg3wtOEn90Lqin5hpOkVzyVLa890kBrzAMSBnVukSE5RWWNJSVBQY3vYRZS10wrD9LbgsmdcvO8EuWGOEWVkU4Azrwzz3jCKhLthTCLHRi6FxmD99hBChYyqNg/H74QNa8oAlg0+IuelaxfSiz49zkMYyD8TNc02kiz2cvJQdqZX96rcP8AKN+fLHs43JUc7FVP1mQlRSlJUBRwWfiIUCkKB62F8KJ6hI+/7Q4JY4wwgw8lQ+/7Rr121PuhWUJDgQN/p9Y9uDf6fWOQsb/WOr/Hz/WG4uD4YFqR3KXd+/1jrxhuHf8AWGwrj5/rHpPH77xWVUH2LKcvU6nTnyHME15uTHSZoUGIHT9BHMpYJZRpvfD/AFUENzTdJAUCxZwaHlX2jN6zpI2LyrdcDfT3uD34HxaVCigFDcoO3cGOJc4gm4q6+QJT+kJEpKg4Pl7xHSg4e0YWlLKZqZb3RKmTJhxBPR/MCHbMEqDdxUN0GHQQ1ZrUpNHpuKQfWHFT5buZagc1JJHkoNFJLsl8i6l3JMlcyUdlRbdtEdlpu94nSdLTHa7LUdykJB7hmHeK5pKx/irB3KSP/esNTVqlgMoqTk6cOlacjAtGr4l9eApFvSzrCZbVISuYkDqhZaJi1ImoKQTMBxSLWD5KB7QGC1kgsQWFWQKDjsmGUJBGA3jI9N/brEKqS7/X90Wdifb6BomwTAAEWeenkETEnndb2jzQ1oCLZIXPE2VJCxfvS1kBnNQAWBLB9xgak+KjaQuYhq/G3oRFzo3Wq0gbUxag2ImLYcy5bm0TCc63qWH/AD8SZ+eOh5wa1rbLspsRn2dSCCpN1cshQqoPgWweB3VDVz9p8ZRXhcYpIYk3ncEOMBkIGp+sImy2mTJySam6JMw8NpSQqCHUvXSRZAqWpSpoUb94IuLAYD4HIVmX2eUMw6jVNZ2QF0xjQ44zL1B/WLRq0KuqDpvKHamXOKRcggYc4M9K6Ykzyli7lRpQh2xSfvjEJdkSrAg86H75ExF18lNpboFXUtKb2ZnulLAtExJWhQBF8bJqk4Eb3hixuZqSQ2054AV9BGp652ECRYVMyvBUk5FkqDf7oELVKZNKEV84YSbSYb7J/teKn6/kTdVbOhMxEyckqUTeIpS9mxjdtALkrktLIUPmBxHBQjE9ELvS3ugs6Tyx7h8c4JrJa1yrq0KUFAUO/NlDOEX1brucWhd1KUEy91ssaJc0XM0u26uXCKwTGAxfL77RN0pa/wBomBZF3YSG459HJiCZeeDRsdjO7kqTNGDgPiee+JNnn3TTOm+IMioxr6xn+vWtrlVms6tnCZMB+LehJ3bznhvjsnKOXsSPxB138W9Z7MWR8M2Yk/4jYpRuTvOeGGOeEx5HoEClLIeMcHJhR0IUQSeR2IUKOIPY6AhQokg6KRujhSRuhQok48akNLEKFHZOJMlI8Alq3zXP4U5x7LDyEE1JUoE55ZwoULS7/EYh2+BHlHah1ecKFFXyEQ9Zg7vHiJhCmBI5FoUKBPuGXYuLDMJQHJ7wxpFI2aCoL8ecKFAlyXfAxZkgguHp7QzYFEVBLtChRf1KrsEiqSkt+URUJDzCDUEEkHA9IUKAV8MPLsR5cwghic8+MGtgWSlLkwoUXu4QKIU64oBs1moKWNJHAkVI3QAW4/uzyj2FGrD7q+CGun/68vgyZqrMVcVU4jPgYK9HVVWuyfaFChBL/wCz8f0Mh/8AAWE0+oj1eKYUKNaXIiUmtU1SbFaClRSRLLEEgiowIjHkjCFCgUgsD0YR4cuUKFFC5HUawoUKOIP/2Q==" alt="Fresh Baguettes" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Fresh Baguettes</h3>
+                            <p>Classic French baguettes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="breads">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=600&q=80" alt="Whole Grain Loaves" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Whole Grain Loaves</h3>
+                            <p>Nutritious multigrain bread</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="breads">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=600&q=80" alt="Rustic Country Bread" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Rustic Country Bread</h3>
+                            <p>Hearty artisan loaves</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pastry Images -->
+                <div class="gallery-item" data-category="pastries">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?w=600&q=80" alt="Butter Croissants" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Butter Croissants</h3>
+                            <p>Flaky, golden perfection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pastries">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Fruit Danishes" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Fruit Danishes</h3>
+                            <p>Fresh fruit topped pastries</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pastries">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600&q=80" alt="Cinnamon Rolls" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Cinnamon Rolls</h3>
+                            <p>Gooey cinnamon goodness</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pastries">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Almond Croissants" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Almond Croissants</h3>
+                            <p>Filled with almond cream</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pastries">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80" alt="Fruit Tarts" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Fruit Tarts</h3>
+                            <p>Seasonal fresh fruit tarts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake Images -->
+                <div class="gallery-item" data-category="cakes">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80" alt="Wedding Cake" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Wedding Cake</h3>
+                            <p>Elegant tiered celebration cake</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cakes">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" alt="Chocolate Ganache Cake" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Chocolate Ganache Cake</h3>
+                            <p>Rich chocolate indulgence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cakes">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=600&q=80" alt="Red Velvet" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Red Velvet</h3>
+                            <p>Classic southern favorite</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cakes">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80" alt="Lemon Cake" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Lemon Cake</h3>
+                            <p>Tangy and refreshing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cakes">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Birthday Celebrations" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Birthday Celebrations</h3>
+                            <p>Custom decorated cakes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cakes">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=600&q=80" alt="Funfetti Cake" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Funfetti Cake</h3>
+                            <p>Colorful celebration cake</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cookie Images -->
+                <div class="gallery-item" data-category="cookies">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80" alt="Chocolate Chip Cookies" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Chocolate Chip Cookies</h3>
+                            <p>Classic homemade favorites</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cookies">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80" alt="Oatmeal Raisin" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Oatmeal Raisin</h3>
+                            <p>Chewy and delicious</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cookies">
+                    <div class="gallery-image">
+                        <img src="https://cravingsjournal.com/wp-content/uploads/2019/12/decorated-christmas-cookies-1.jpg" alt="Decorated Sugar Cookies" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Decorated Sugar Cookies</h3>
+                            <p>Beautiful hand-iced cookies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cookies">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&q=80" alt="French Macarons" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>French Macarons</h3>
+                            <p>Delicate almond cookies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cookies">
+                    <div class="gallery-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR_-HxbwU4acTK9o0iZXCtyZwlH1HE6somVA&s" alt="Double Chocolate" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Double Chocolate</h3>
+                            <p>For chocolate lovers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="cookies">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=600&q=80" alt="Fudge Brownies" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="gallery-overlay">
+                            <h3>Fudge Brownies</h3>
+                            <p>Rich and decadent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section class="instagram-section">
+        <div class="container">
+            <h2 class="section-title">Follow Us on Instagram</h2>
+            <p class="section-subtitle">@sweetdelightsbakery for daily baking inspiration</p>
+            <div class="instagram-grid">
+                <div class="instagram-post" style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);">
+                    <span style="font-size: 48px;">📸</span>
+                </div>
+                <div class="instagram-post" style="background: linear-gradient(135deg, #fab1a0 0%, #ff7675 100%);">
+                    <span style="font-size: 48px;">📸</span>
+                </div>
+                <div class="instagram-post" style="background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);">
+                    <span style="font-size: 48px;">📸</span>
+                </div>
+                <div class="instagram-post" style="background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);">
+                    <span style="font-size: 48px;">📸</span>
+                </div>
+            </div>
+            <a href="#" class="btn btn-primary" style="margin-top: 30px; display: inline-block;">Follow Us</a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Share Your Sweet Moments</h2>
+            <p>Tag us in your photos with #SweetDelightsBakery</p>
+            <a href="contact.html" class="btn btn-primary">Visit Us Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Sweet Delights Bakery</h3>
+                    <p>Bringing joy through freshly baked goodness since 2005</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <p>Monday - Saturday: 7am - 7pm</p>
+                    <p>Sunday: 8am - 5pm</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>📞 <a href="tel:9867901506" style="color: inherit; text-decoration: none;">9867901506</a></p>
+                    <p>📧 <a href="mailto:mehersumit06@gmail.com" style="color: inherit; text-decoration: none;">mehersumit06@gmail.com</a></p>
+                    <p>📍 Baker Street, Baramati, Pune</p>

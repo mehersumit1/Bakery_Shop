@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Sweet Delights Bakery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Sweet Delights</h1>
+                <p class="tagline">Artisan Bakery</p>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="cart-icon-container">
+                <a href="cart.html" class="cart-icon-link">
+                    🛒 <span id="cart-count-nav" class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Your Shopping Cart</h1>
+        <p>Review your items and proceed to checkout</p>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-layout">
+                <!-- Cart Items -->
+                <div class="cart-items-container">
+                    <h2>Cart Items</h2>
+                    <div id="cart-items">
+                        <!-- Cart items will be inserted here by JavaScript -->
+                    </div>
+                    <div id="empty-cart-message" style="display: none; text-align: center; padding: 60px 20px;">
+                        <p style="font-size: 64px; margin-bottom: 20px;">🛒</p>
+                        <h3 style="color: #666; margin-bottom: 20px;">Your cart is empty</h3>
+                        <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tax (5%):</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery:</span>
+                        <span id="delivery">₹50.00</span>
+                    </div>
+                    <hr>
+                    <div class="summary-line total">
+                        <span><strong>Total:</strong></span>
+                        <span id="total"><strong>₹0.00</strong></span>
+                    </div>
+                    <button id="checkout-btn" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Proceed to Checkout</button>
+                    <a href="products.html" class="btn btn-secondary" style="width: 100%; margin-top: 10px; text-align: center; display: block; text-decoration: none;">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Checkout</h2>
+            
+            <form id="checkout-form">
+                <h3>Delivery Information</h3>
+                <div class="form-group">
+                    <label for="customer-name">Full Name *</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-phone">Phone Number *</label>
+                    <input type="tel" id="customer-phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-email">Email Address *</label>
+                    <input type="email" id="customer-email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-address">Delivery Address *</label>
+                    <textarea id="customer-address" rows="3" required></textarea>
+                </div>
+
+                <h3 style="margin-top: 30px;">Payment Method</h3>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod" checked>
+                        <span class="payment-label">💵 Cash on Delivery</span>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="upi">
+                        <span class="payment-label">📱 UPI Payment</span>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="card">
+                        <span class="payment-label">💳 Credit/Debit Card</span>
+                    </label>
+                </div>
+
+                <!-- UPI Payment Details -->
+                <div id="upi-details" class="payment-details" style="display: none;">
+                    <div class="form-group">
+                        <label for="upi-id">UPI ID</label>
+                        <input type="text" id="upi-id" placeholder="yourname@upi">
+                    </div>
+                    <p style="color: #666; font-size: 14px;">You will receive a payment request on your UPI app</p>
+                </div>
+
+                <!-- Card Payment Details -->
+                <div id="card-details" class="payment-details" style="display: none;">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-total-checkout">
+                    <h3>Order Total: <span id="checkout-total">₹0.00</span></h3>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <div class="confirmation-success">
+                <span style="font-size: 80px; color: #2e7d32;">✓</span>
+                <h2>Order Placed Successfully!</h2>
+                <p>Thank you for your order. We've received your order and will start preparing it shortly.</p>
+                <div class="order-details">
+                    <p><strong>Order Number:</strong> <span id="order-number"></span></p>
+                    <p><strong>Total Amount:</strong> <span id="order-total"></span></p>
+                    <p><strong>Payment Method:</strong> <span id="payment-method"></span></p>
+                </div>
+                <p style="margin-top: 20px; color: #666;">You will receive a confirmation email at <span id="customer-email-confirm"></span></p>
+                <a href="index.html" class="btn btn-primary" style="margin-top: 30px;">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Sweet Delights Bakery</h3>
+                    <p>Bringing joy through freshly baked goodness since 2005</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <p>Monday - Saturday: 7am - 7pm</p>
+                    <p>Sunday: 8am - 5pm</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>📞 <a href="tel:9867901506" style="color: inherit; text-decoration: none;">9867901506</a></p>
+                    <p>📧 <a href="mailto:mehersumit06@gmail.com" style="color: inherit; text-decoration: none;">mehersumit06@gmail.com</a></p>
+                    <p>📍 Baker Street, Baramati, Pune</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sweet Delights Bakery. All rights reserved.</p
